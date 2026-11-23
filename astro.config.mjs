@@ -27,6 +27,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
+      customSitemaps: ["https://www.orlandophillysteak.com/sitemap-blog.xml"],
       i18n: {
         defaultLocale: "en",
         locales: {

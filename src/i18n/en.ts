@@ -1,7 +1,7 @@
 export default {
   header: {
     description:
-      "Call and order at <a href='tel:+14072394976'>+1 407 239 4976</a> or find us on <a href='#' class=' underline decoration-[#FFEA00] underline-offset-4'>Here</a>",
+      "Call and order at <a href='tel:+14072394976'>+1 407 239 4976</a> or find us on <a href='https://www.google.com/maps/search/?api=1&amp;query=11985+S+Apopka+Vineland+Rd%2C+Orlando%2C+FL+32836' class=' underline decoration-[#FFEA00] underline-offset-4'>Google Maps</a>",
     nav: [
       {
         label: "Home",
@@ -319,7 +319,7 @@ export default {
           {
             icon: "map",
             label: "11985 S Apopka Vineland Rd, Orlando, FL 32836",
-            href: "#",
+            href: "https://www.google.com/maps/search/?api=1&query=11985+S+Apopka+Vineland+Rd%2C+Orlando%2C+FL+32836",
           },
           {
             icon: "phone",

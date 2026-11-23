@@ -7,9 +7,9 @@
 // Se llama una vez por cada request real de un usuario (no en build time),
 // que es justo lo que pediste: datos siempre frescos, sin rebuild.
 
-const BASE_URL = import.meta.env.GHL_API_BASE_URL;
-const API_VERSION = import.meta.env.GHL_API_VERSION;
-const TOKEN = import.meta.env.GHL_API_TOKEN;
+const BASE_URL = process.env.GHL_API_BASE_URL || "https://services.leadconnectorhq.com";
+const API_VERSION = process.env.GHL_API_VERSION || "2021-07-28";
+const TOKEN = process.env.GHL_API_TOKEN;
 
 export class GHLApiError extends Error {
   status: number;
@@ -39,6 +39,7 @@ export async function ghlFetch<T>(
   path: string,
   options: FetchOptions = {},
 ): Promise<T> {
+  if (!TOKEN) throw new Error("GHL_API_TOKEN is not configured");
   const url = buildUrl(path, options.params);
 
   const res = await fetch(url, {

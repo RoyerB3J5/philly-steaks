@@ -1,7 +1,7 @@
 export default {
   header: {
     description:
-      "Llama y ordena al <a href='tel:+14072394976'>+1 407 239 4976</a> o encuéntranos en <a href='#' class=' underline decoration-[#FFEA00] underline-offset-4'>Aquí</a>",
+      "Llama y ordena al <a href='tel:+14072394976'>+1 407 239 4976</a> o encuéntranos en <a href='https://www.google.com/maps/search/?api=1&amp;query=11985+S+Apopka+Vineland+Rd%2C+Orlando%2C+FL+32836' class=' underline decoration-[#FFEA00] underline-offset-4'>Google Maps</a>",
     nav: [
       {
         label: "Inicio",
@@ -85,7 +85,7 @@ export default {
         "Orlando’s Philly Steak & Gyro ofrece comida Halal rica y sana a diario de 11:00 AM a 10:30 PM, ideal tras Disney. Pide por teléfono y ahorra tiempo.",
       button: {
         label: "Leer Más",
-        href: "/en/about-us",
+        href: "/es/about-us",
       },
       satisfy: "Calma tu antojo",
     },
@@ -319,7 +319,7 @@ export default {
           {
             icon: "map",
             label: "11985 S Apopka Vineland Rd, Orlando, FL 32836",
-            href: "#",
+            href: "https://www.google.com/maps/search/?api=1&query=11985+S+Apopka+Vineland+Rd%2C+Orlando%2C+FL+32836",
           },
           {
             icon: "phone",

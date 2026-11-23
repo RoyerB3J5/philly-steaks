@@ -35,7 +35,12 @@ const cleanPath = canonicalPath.startsWith("/")
 const formattedPath = cleanPath === "/" ? "" : cleanPath;
 
 // Formatted URLs for SEO & Hreflang
-const currentCanonical = `${SITE_URL}/${lang}${formattedPath}`;
+const isUnlocalized = ["/bio", "/connect", "/review"].includes(formattedPath);
+// GHL supplies the same article content to both language routes.
+const isSharedArticle = type === "article";
+const currentCanonical = isUnlocalized
+  ? `${SITE_URL}${formattedPath}`
+  : `${SITE_URL}/${isSharedArticle ? "en" : lang}${formattedPath}`;
 const enUrl = `${SITE_URL}/en${formattedPath}`;
 const esUrl = `${SITE_URL}/es${formattedPath}`;
 const defaultUrl = enUrl;
@@ -47,8 +52,6 @@ const absoluteImage = image.startsWith("http")
 
 // Base Restaurant Schema — aligned with the real NAP + hours shown in the
 // footer and contact content (open daily 11:00 AM–10:30 PM).
-// NOTE: geo is approximate for the Vineland Rd / Disney area — verify the pin
-// against the Google Business Profile if exact coordinates are needed.
 const sameAsLinks = [facebookLink].filter(
   (link) => Boolean(link) && link !== "#",
 );
@@ -73,11 +76,6 @@ const organizationSchema = {
     addressRegion: "FL",
     postalCode: "32836",
     addressCountry: "US",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 28.39,
-    longitude: -81.51,
   },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -139,8 +137,6 @@ const allSchemas = [organizationSchema, websiteSchema, ...customSchemas];
 <!-- Location Meta Tags -->
 <meta name="geo.region" content="US-FL" />
 <meta name="geo.placename" content="Orlando" />
-<meta name="geo.position" content="28.39;-81.51" />
-<meta name="ICBM" content="28.39, -81.51" />
 
 <!-- Links & Preconnect -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -155,9 +151,9 @@ const allSchemas = [organizationSchema, websiteSchema, ...customSchemas];
 <!-- Canonical & Hreflang -->
 <link rel="canonical" href={currentCanonical} />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" hreflang="en" href={enUrl} />
-<link rel="alternate" hreflang="es" href={esUrl} />
-<link rel="alternate" hreflang="x-default" href={defaultUrl} />
+{!isUnlocalized && !isSharedArticle && <link rel="alternate" hreflang="en" href={enUrl} />}
+{!isUnlocalized && !isSharedArticle && <link rel="alternate" hreflang="es" href={esUrl} />}
+{!isUnlocalized && !isSharedArticle && <link rel="alternate" hreflang="x-default" href={defaultUrl} />}
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />

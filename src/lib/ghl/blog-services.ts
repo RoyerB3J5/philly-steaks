@@ -13,8 +13,8 @@ import type {
   PaginatedResult,
 } from "./types";
 
-const LOCATION_ID = import.meta.env.GHL_LOCATION_ID;
-const BLOG_ID = import.meta.env.GHL_BLOG_ID;
+const LOCATION_ID = process.env.GHL_LOCATION_ID;
+const BLOG_ID = process.env.GHL_BLOG_ID;
 
 const POSTS_PAGE_SIZE = 9;
 
@@ -24,6 +24,9 @@ const POSTS_PAGE_SIZE = 9;
 export async function getPostsPage(
   page: number = 1,
 ): Promise<PaginatedResult<BlogCardDTO>> {
+  if (!LOCATION_ID || !BLOG_ID) {
+    throw new Error("GHL_LOCATION_ID and GHL_BLOG_ID are required");
+  }
   const safePage = Math.max(1, Math.floor(page));
   const data = await ghlFetch<GHLPostListResponseRaw>("/blogs/posts/all", {
     params: {

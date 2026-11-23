@@ -52,6 +52,8 @@ try {
   posts = await getAllPosts();
 } catch (err) {
   console.error("[blog] GHL fetch failed:", err);
+  Astro.response.status = 503;
+  Astro.response.headers.set("Retry-After", "300");
   posts = fallbackPosts;
 }
 ---

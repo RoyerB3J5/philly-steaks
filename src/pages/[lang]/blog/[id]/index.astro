@@ -74,6 +74,10 @@ try {
   post = id ? await getPostById(id) : null;
 } catch (error) {
   console.error("[blog] GHL detail fetch failed:", error);
+  return new Response("Blog post temporarily unavailable", {
+    status: 503,
+    headers: { "Retry-After": "300" },
+  });
 }
 
 if (!post && id && mockPostsDetails[id]) {
@@ -93,6 +97,7 @@ if (!post) {
   image={post.image}
   canonicalPath={`/blog/${post.id}`}
   type="article"
+  noindex={Boolean(id && mockPostsDetails[id] && post === mockPostsDetails[id])}
 >
   <article class="w-full flex flex-col justify-center items-center bg-white">
     <div

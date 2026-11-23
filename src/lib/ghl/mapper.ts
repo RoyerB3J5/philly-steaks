@@ -6,8 +6,8 @@ import type {
   BlogPostDetailDTO,
 } from "./types";
 
-const FALLBACK_IMAGE = "/images/blog-placeholder.jpg";
-const DEFAULT_AUTHOR = "PERLA ROSATI";
+const FALLBACK_IMAGE = "/images/portada.jpg";
+const DEFAULT_AUTHOR = "Orlando's Philly Steak";
 
 function formatDate(iso: string | null): string {
   if (!iso) return "";
