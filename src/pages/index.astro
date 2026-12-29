@@ -17,7 +17,10 @@
 
     <!-- Redirección inmediata para usuarios reales -->
     <script is:inline>
-      window.location.href = "/en/";
+      // Conserva gclid/utm para que Google Ads atribuya las conversiones
+      window.location.replace(
+        "/en/" + window.location.search + window.location.hash,
+      );
     </script>
   </head>
   <body style="background-color: #FFF;"> </body>
